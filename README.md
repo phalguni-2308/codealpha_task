@@ -1,55 +1,40 @@
 # codealpha_task1 
-# 💼 Phalguni Maharana · Personal Portfolio & Brand Deck
+# 📚 GPA & CGPA Calculator (C++)
 
-> **Founder · Developer · Researcher · Creator**  
-> A modern, interactive 10‑slide personal portfolio website that showcases a multidisciplinary journey across technology, research, creativity, and community leadership.
-
-![Preview](https://via.placeholder.com/800x400/0b0d15/7b68ee?text=Phalguni+Maharana+Portfolio)  
-*(Replace this with a screenshot of your portfolio)*
+> A simple, console-based C++ program to calculate a student's Semester GPA and overall Cumulative GPA (CGPA) based on course grades and credit hours.
 
 ---
 
 ## 📌 Overview
 
-This project is a **single‑page, slide‑based portfolio** designed to present a compelling personal brand narrative. Built with pure HTML, CSS, and JavaScript, it delivers a polished, responsive, and visually immersive experience—ideal for founders, developers, researchers, and creative professionals.
-
-It features:
-- A full‑screen sliding deck with 10 distinct slides.
-- Dark, futuristic aesthetic with neon purple accents.
-- Smooth animations, interactive navigation, and touch support.
-- Placeholder sections for your photo, social links, and contact details.
+This project is a beginner-friendly C++ application designed to help students compute their academic performance. It takes input for multiple courses, calculates total grade points, computes the semester GPA, and optionally factors in previous academic records to determine the overall CGPA.
 
 ---
 
-## ✨ Key Features
+## ✨ Features
 
-- **10 Carefully Curated Slides** – Covering introduction, about, Exofinity, technology stack, experience, research, creative arts, sports, personal edge, and a collaboration call‑to‑action.
-- **Intuitive Navigation** – Arrow buttons, dot indicators, keyboard arrows (← / →), and swipe gestures on mobile.
-- **Dynamic Visuals** – Glass‑morphism cards, gradient typography, floating glow effects, and fade‑up animations.
-- **Responsive & Accessible** – Adapts flawlessly from desktop to tablet and mobile screens.
-- **Modular & Customizable** – Easily update content, replace images, and modify styles without touching complex frameworks.
-- **Social Ready** – Pre‑built, clickable buttons for LinkedIn, Instagram, email, and phone.
-
----
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|------------|---------|
-| **HTML5** | Structure and semantic markup |
-| **CSS3** | Custom styling, animations, and responsive design |
-| **Vanilla JavaScript** | Slide navigation, interactions, and dynamic UI updates |
-| **Font Awesome** | Icons for visual enhancement |
-| **Google Fonts (Inter)** | Modern, clean typography |
-
-No external libraries, frameworks, or build tools required – just open the file and go.
+- **Dynamic Course Entry** – Input any number of courses for the current semester.
+- **Grade & Credit Input** – Enter grade points (e.g., 4.0 for A, 3.0 for B) and credit hours for each course.
+- **Automatic Calculations** – Computes total credits, total grade points, and Semester GPA.
+- **Individual Display** – Shows a breakdown of grades and credits for each course.
+- **Overall CGPA Support** – Optionally add previous semester's CGPA and total credits to calculate your cumulative CGPA.
+- **Input Validation** – Handles invalid credit hours (defaults to 1) and prevents division by zero.
 
 ---
 
-## 🚀 Getting Started
+## 🛠️ Requirements
 
-### 1. Download or Clone the Repository
+- A **C++ compiler** (e.g., `g++`, Clang, or MSVC).
+- (Optional) **VS Code** with the C/C++ extension for editing and running.
 
-```bash
-git clone https://github.com/your-username/your-repo-name.git
-cd your-repo-name
+---
+
+## 🚀 How to Compile & Run
+
+### Method 1: Using Terminal / Command Prompt
+
+1. **Save the code** as `gpa_calculator.cpp`.
+2. Open your terminal and navigate to the folder containing the file.
+3. Compile the code using `g++`:
+   ```bash
+   g++ gpa_calculator.cpp -o gpa_calculator

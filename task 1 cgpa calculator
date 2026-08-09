@@ -1,0 +1,89 @@
+#include <iostream>
+#include <vector>
+#include <iomanip>
+using namespace std;
+
+// Structure to hold course information
+struct Course {
+    double grade;    // grade points (e.g., 4.0 for A, 3.0 for B, etc.)
+    int credits;     // credit hours
+};
+
+int main() {
+    int numCourses;
+    cout << "Enter the number of courses taken this semester: ";
+    cin >> numCourses;
+
+    // Validate input
+    if (numCourses <= 0) {
+        cout << "Invalid number of courses. Exiting." << endl;
+        return 1;
+    }
+
+    vector<Course> courses(numCourses);
+    double totalGradePoints = 0.0;
+    int totalCredits = 0;
+
+    // Input courses
+    for (int i = 0; i < numCourses; ++i) {
+        cout << "\nCourse " << i + 1 << ":" << endl;
+        cout << "  Enter grade points (e.g., 4.0 for A, 3.0 for B): ";
+        cin >> courses[i].grade;
+        cout << "  Enter credit hours: ";
+        cin >> courses[i].credits;
+
+        // Validate credit hours
+        if (courses[i].credits <= 0) {
+            cout << "  Credit hours must be positive. Setting to 1." << endl;
+            courses[i].credits = 1;
+        }
+
+        totalGradePoints += courses[i].grade * courses[i].credits;
+        totalCredits += courses[i].credits;
+    }
+
+    // Compute semester GPA
+    double semesterGPA = (totalCredits > 0) ? (totalGradePoints / totalCredits) : 0.0;
+
+    // Display individual course grades
+    cout << "\n--- Individual Course Grades ---" << endl;
+    for (int i = 0; i < numCourses; ++i) {
+        cout << "Course " << i + 1 << ": Grade = " << fixed << setprecision(2)
+             << courses[i].grade << ", Credits = " << courses[i].credits << endl;
+    }
+
+    cout << "\n--- Semester Summary ---" << endl;
+    cout << "Total Credit Hours: " << totalCredits << endl;
+    cout << "Total Grade Points: " << fixed << setprecision(2) << totalGradePoints << endl;
+    cout << "Semester GPA: " << fixed << setprecision(2) << semesterGPA << endl;
+
+    // Ask for previous CGPA to compute overall CGPA
+    char hasPrevious;
+    cout << "\nDo you have previous semesters' data to compute overall CGPA? (y/n): ";
+    cin >> hasPrevious;
+
+    double overallCGPA = semesterGPA; // default
+
+    if (hasPrevious == 'y' || hasPrevious == 'Y') {
+        double prevCGPA;
+        int prevCredits;
+        cout << "Enter previous total CGPA: ";
+        cin >> prevCGPA;
+        cout << "Enter previous total credit hours: ";
+        cin >> prevCredits;
+
+        if (prevCredits < 0) {
+            cout << "Invalid previous credits. Ignoring previous data." << endl;
+        } else {
+            // Compute overall CGPA
+            double totalGradePointsOverall = prevCGPA * prevCredits + totalGradePoints;
+            int totalCreditsOverall = prevCredits + totalCredits;
+            overallCGPA = (totalCreditsOverall > 0) ? (totalGradePointsOverall / totalCreditsOverall) : 0.0;
+        }
+    }
+
+    cout << "\n--- Final Result ---" << endl;
+    cout << "Overall CGPA: " << fixed << setprecision(2) << overallCGPA << endl;
+
+    return 0;
+}
